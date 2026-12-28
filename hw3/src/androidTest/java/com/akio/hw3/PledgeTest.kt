@@ -21,11 +21,16 @@ class PledgeTest {
         compose.onNodeWithText("Сбор 62%").assertExists()
         compose.onNodeWithText("74%").assertExists()
         compose.onNodeWithContentDescription("В избранное").performClick()
+        compose.activityRule.scenario.recreate()
+        compose.onNodeWithContentDescription("Убрать из избранного").assertIsDisplayed()
         compose.onNodeWithContentDescription("Назад").performClick()
         compose.onNodeWithText("Luma").assertDoesNotExist()
         compose.onNodeWithText("Избранное").performClick()
         compose.onNodeWithText("Перевал").assertIsDisplayed()
         compose.onNodeWithText("Эхо").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Убрать из избранного").performClick()
+        compose.activityRule.scenario.recreate()
+        compose.onNodeWithText("Перевал").assertDoesNotExist()
     }
 
     @Test

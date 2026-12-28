@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.sp
 
 @Composable
 fun ProjectsScreen(
-    favorites: List<String>,
+    favorites: Set<String>,
     supported: List<String>,
     onOpen: (String) -> Unit,
     onFavorite: (String) -> Unit

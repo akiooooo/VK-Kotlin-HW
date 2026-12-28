@@ -1,5 +1,6 @@
 package com.akio.hw3
 
+import android.content.SharedPreferences
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -20,6 +21,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
+        val preferences = getSharedPreferences("pledge", MODE_PRIVATE)
         setContent {
             MaterialTheme {
                 Surface(
@@ -27,7 +29,7 @@ class MainActivity : ComponentActivity() {
                     color = Color(0xFFFCFAFF),
                     contentColor = Plum
                 ) {
-                    PledgeApp()
+                    PledgeApp(preferences)
                 }
             }
         }
@@ -35,15 +37,18 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun PledgeApp() {
+fun PledgeApp(preferences: SharedPreferences) {
     var selectedName by rememberSaveable { mutableStateOf<String?>(null) }
-    var favorites by rememberSaveable { mutableStateOf(emptyList<String>()) }
+    var favorites by remember {
+        mutableStateOf(preferences.getStringSet("favorites", emptySet()).orEmpty())
+    }
     var supported by rememberSaveable { mutableStateOf(emptyList<String>()) }
     val listState = rememberSaveableStateHolder()
     val selected = projects.find { it.name == selectedName }
 
     fun toggleFavorite(name: String) {
         favorites = if (name in favorites) favorites - name else favorites + name
+        preferences.edit().putStringSet("favorites", favorites).apply()
     }
 
     Box(Modifier.navigationBarsPadding().imePadding()) {
