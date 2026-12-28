@@ -16,6 +16,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.core.content.edit
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -48,7 +49,7 @@ fun PledgeApp(preferences: SharedPreferences) {
 
     fun toggleFavorite(name: String) {
         favorites = if (name in favorites) favorites - name else favorites + name
-        preferences.edit().putStringSet("favorites", favorites).apply()
+        preferences.edit { putStringSet("favorites", favorites) }
     }
 
     Box(Modifier.navigationBarsPadding().imePadding()) {

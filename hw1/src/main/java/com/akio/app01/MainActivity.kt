@@ -1,6 +1,5 @@
 package com.akio.app01
 
-import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -17,21 +16,20 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.integerResource
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
-import com.akio.app01.ui.theme.TestApp01Theme
+import com.akio.app01.ui.theme.NumberGridTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            TestApp01Theme {
+            NumberGridTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     NumberGrid(modifier = Modifier.padding(innerPadding))
                 }
@@ -43,31 +41,23 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun NumberGrid(modifier: Modifier = Modifier) {
     var itemCount by rememberSaveable { mutableIntStateOf(0) }
-    val configuration = LocalConfiguration.current
-    val resources = LocalResources.current
-    val columnsResId = if (configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) {
-        R.integer.columns_landscape
-    } else {
-        R.integer.columns_portrait
-    }
-    val columns = resources.getInteger(columnsResId)
+    val padding = dimensionResource(R.dimen.grid_padding)
+    val gap = dimensionResource(R.dimen.item_spacing)
 
-    Column(
-        modifier = modifier.fillMaxSize()
-    ) {
+    Column(modifier.fillMaxSize()) {
         LazyVerticalGrid(
-            columns = GridCells.Fixed(columns),
+            columns = GridCells.Fixed(integerResource(R.integer.column_count)),
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth(),
             contentPadding = PaddingValues(
-                start = dimensionResource(id = R.dimen.grid_padding),
-                end = dimensionResource(id = R.dimen.grid_padding),
-                top = dimensionResource(id = R.dimen.grid_padding),
+                start = padding,
+                end = padding,
+                top = padding,
                 bottom = dimensionResource(id = R.dimen.button_spacing)
             ),
-            horizontalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.item_spacing)),
-            verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.item_spacing))
+            horizontalArrangement = Arrangement.spacedBy(gap),
+            verticalArrangement = Arrangement.spacedBy(gap)
         ) {
             items(itemCount) { index ->
                 NumberBox(number = index)
@@ -112,7 +102,7 @@ fun NumberBox(number: Int) {
 @Preview(showBackground = true)
 @Composable
 fun NumberGridPreview() {
-    TestApp01Theme {
+    NumberGridTheme {
         NumberGrid()
     }
 }

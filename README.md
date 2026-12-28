@@ -1,25 +1,13 @@
-# VK Education · Разработка на Kotlin
+# Домашние задания по Kotlin
 
-![Сетка чисел, фотогалерея и Pledge](docs/homework.svg)
+- [hw1](hw1/src/main/java/com/akio/app01/MainActivity.kt) · Сетка чисел. Кнопка Add Item добавляет следующее число. В книжной ориентации три столбца, в альбомной четыре.
+- [hw2](hw2/src/main/java/com/akio/hw2/) · Фотогалерея. Снимки из [Picsum](https://picsum.photos/) загружаются по 20 штук. Нажмите на фото, чтобы узнать его номер.
+- [hw3](hw3/src/main/java/com/akio/hw3/) · Pledge. Список проектов и карточка по [макету в Figma](https://www.figma.com/proto/82NMte01mC2WktiyWQGHH6/%D0%94%D0%977?node-id=8222-820&scaling=scale-down&starting-point-node-id=8222%3A820&show-proto-sidebar=1). Данные лежат в [Project.kt](hw3/src/main/java/com/akio/hw3/Project.kt). Избранное сохраняется на телефоне. Реальных платежей нет.
 
-Три домашних задания в одном проекте Android Studio. У каждого приложения свой модуль, поэтому все три можно установить на один телефон.
+## Запуск
 
-| Задание | Что попробовать | Код |
-| :--- | :--- | :--- |
-| [01 · Сетка чисел](hw1/) | Добавьте несколько чисел и поверните телефон. Вместо трёх столбцов появятся четыре. | [hw1](hw1/src/main/java/com/akio/app01/) |
-| [02 · Фотогалерея](hw2/) | Прокрутите ленту, чтобы загрузить следующие 20 фото из Picsum. Нажмите на снимок, чтобы узнать его номер. | [hw2](hw2/src/main/java/com/akio/hw2/) |
-| [03 · Pledge](hw3/) | Найдите проект по названию или автору. Откройте карточку и добавьте проект в избранное. | [hw3](hw3/src/main/java/com/akio/hw3/) |
+Откройте корень репозитория в Android Studio. Выберите модуль `hw1`, `hw2` или `hw3` и нажмите Run.
 
-## Запуск в Android Studio
+Для сборки нужен Android SDK 37. Приложения работают на Android 7.0 и новее. Для загрузки фото нужен интернет.
 
-1. Откройте папку `VK-Kotlin-HW`, где лежит [settings.gradle.kts](settings.gradle.kts).
-2. Дождитесь синхронизации Gradle. Для сборки нужен Android SDK 37.
-3. Рядом с кнопкой **Run** выберите `hw1`, `hw2` или `hw3`. Укажите телефон или эмулятор и нажмите **Run**.
-
-Приложения работают на Android 7.0 и новее. Интернет нужен только галерее для загрузки новых фотографий.
-
-## Сборка из терминала
-
-В PowerShell из корня проекта выполните `.\gradlew.bat assembleDebug`. На macOS и Linux используйте `./gradlew assembleDebug`.
-
-APK появятся в папке `build/outputs/apk/debug/` каждого модуля. Чтобы собрать только Pledge, выполните `.\gradlew.bat :hw3:assembleDebug`.
+Собрать все три APK можно командой `./gradlew assembleDebug`. В Windows используйте `.\gradlew.bat assembleDebug`.
