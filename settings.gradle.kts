@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "HW3"
-include(":hw3")
+rootProject.name = "VK-Kotlin-HW"
+include(":hw1", ":hw2", ":hw3")

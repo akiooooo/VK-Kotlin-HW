@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 180" width="960" height="180" role="img" aria-label="Три задания по Kotlin">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#90d5d4"/><stop offset="1" stop-color="#ffe9b8"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#ffe6aa"/><stop offset="1" stop-color="#59377c"/>
+    </radialGradient>
+    <radialGradient id="glass" cx=".28" cy=".13" r=".9">
+      <stop stop-color="#fff5ff"/><stop offset="1" stop-color="#af79ee"/>
+    </radialGradient>
+    <clipPath id="frame"><rect width="960" height="180" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <path fill="#142345" d="M0 0h320v180H0z"/>
+    <g transform="translate(102 32)" font-family="monospace" font-size="26" text-anchor="middle" fill="#fff">
+      <rect width="55" height="55" rx="10" fill="#fb5c55"/>
+      <rect x="61" width="55" height="55" rx="10" fill="#357dfa"/>
+      <rect y="61" width="55" height="55" rx="10" fill="#fb5c55"/>
+      <rect x="61" y="61" width="55" height="55" rx="10" fill="#357dfa"/>
+      <text x="27" y="37">0</text><text x="88" y="37">1</text>
+      <text x="27" y="98">2</text><text x="88" y="98">3</text>
+    </g>
+    <path fill="#16494b" d="M320 0h320v180H320z"/>
+    <g transform="rotate(-8 480 90)">
+      <rect x="399" y="30" width="162" height="120" rx="8" fill="#80aeac"/>
+    </g>
+    <g transform="rotate(6 480 90)">
+      <rect x="400" y="30" width="160" height="120" rx="8" fill="#fff"/>
+      <rect x="408" y="38" width="144" height="98" fill="url(#sky)"/>
+      <circle cx="508" cy="72" r="20" fill="#fff1ae"/>
+      <path d="M408 122l49-44 27 24 31-20 37 26v28H408z" fill="#438884"/>
+      <path d="M408 136l61-26 26 6 57-21v41z" fill="#124b4a"/>
+    </g>
+    <path fill="#59377c" d="M640 0h320v180H640z"/>
+    <ellipse cx="800" cy="105" rx="118" ry="78" fill="url(#light)"/>
+    <ellipse cx="800" cy="143" rx="64" ry="7" fill="#492960"/>
+    <ellipse cx="800" cy="138" rx="37" ry="6" fill="#e1ae94"/>
+    <rect x="793" y="78" width="14" height="62" fill="#fff0ca"/>
+    <path d="M738 86a62 58 0 0 1 124 0z" fill="url(#glass)"/>
+    <ellipse cx="800" cy="86" rx="62" ry="8" fill="#fffacc"/>
+    <g font-family="monospace" font-size="15" font-weight="bold" fill="#fff">
+      <text x="18" y="28">01</text><text x="338" y="28">02</text><text x="658" y="28">03</text>
+    </g>
+  </g>
+</svg>
