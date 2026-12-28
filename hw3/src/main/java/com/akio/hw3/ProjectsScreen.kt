@@ -56,7 +56,7 @@ fun ProjectsScreen(
                 fontSize = 24.sp, fontWeight = FontWeight.SemiBold)
             Row(
                 Modifier.clip(RoundedCornerShape(12.dp)).background(Color(0xFF503661))
-                    .clickable { message = "В учебной версии кошелёк не подключён." }.padding(12.dp),
+                    .clickable { message = "В учебной версии подключить кошелёк нельзя." }.padding(12.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(painterResource(R.drawable.wallet), null, Modifier.size(20.dp), tint = Lime)
@@ -118,7 +118,7 @@ fun ProjectsScreen(
                 Column(
                     Modifier.weight(1f).clickable {
                         if (name == "Профиль") {
-                            message = "Вы вошли как гость. Избранных проектов: ${favorites.size}."
+                            message = "Вы вошли как гость. В избранном сейчас ${favorites.size}."
                         } else {
                             tab = name
                             query = ""

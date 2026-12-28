@@ -78,14 +78,14 @@ fun ProjectScreen(
                     Icon(painterResource(R.drawable.chevron), null, Modifier.size(16.dp), tint = Purple)
                 }
                 if (showForecast) {
-                    Text("Оценка учитывает опыт автора, готовность проекта и сроки поставки.",
+                    Text("Важны опыт автора и то, что уже готово. На прогноз также влияют сроки поставки.",
                         Modifier.padding(top = 8.dp), color = Grey, fontSize = 13.sp, lineHeight = 18.sp)
                 }
             }
 
             Section("О проекте", project.description)
             Section("Что вы получите", project.reward)
-            Section("Сколько спишется", "В учебной версии деньги не списываются.")
+            Section("Сколько спишется", "Нисколько. Это учебная версия.")
         }
 
         Button(
